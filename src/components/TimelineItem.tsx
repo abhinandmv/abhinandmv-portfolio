@@ -1,8 +1,7 @@
 import { Experience } from "@/lib/schemas";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/Avatar";
-import { Badge } from "./ui/Badge";
 import Icon from "./Icon";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/Avatar";
 
 interface Props {
   experience: Experience;
@@ -13,53 +12,44 @@ export default function TimelineItem({ experience }: Props) {
     experience;
 
   return (
-    <li className="relative ml-8 py-4 sm:ml-10">
-      <Link
-        href={href}
-        target="_blank"
-        className="absolute -left-[52px] top-4 flex items-center justify-center rounded-full bg-white sm:-left-16"
-      >
-        <Avatar className="size-10 border sm:size-12">
-          <AvatarImage
-            src={logo}
-            alt={name}
-            className="bg-background object-contain"
-          />
-          <AvatarFallback>{name[0]}</AvatarFallback>
+    <li className="grid grid-cols-[48px_minmax(0,1fr)] gap-4 border-t py-5">
+      <Link href={href} target="_blank" className="h-fit">
+        <Avatar className="size-12 rounded-xl border bg-white">
+          <AvatarImage src={logo} alt={name} className="object-contain" />
+          <AvatarFallback className="rounded-xl">{name[0]}</AvatarFallback>
         </Avatar>
       </Link>
-      <div className="flex flex-1 flex-col justify-start gap-1">
+      <div className="flex flex-col">
         {start && (
-          <time className="text-xs text-muted-foreground">
-            <span>{start}</span>
-            <span>{" - "}</span>
-            <span>{end ? end : "Present"}</span>
+          <time className="text-[13px] text-muted-foreground">
+            {start} – {end ? end : "Present"}
           </time>
         )}
-        <h2 className="font-semibold leading-none">{name}</h2>
-        {title && <p className="text-sm text-muted-foreground">{title}</p>}
+        <h4 className="text-[17px] font-semibold leading-snug">{name}</h4>
+        {title && <p className="text-[15px] text-muted-foreground">{title}</p>}
         {description && (
-          <ul className="ml-4 list-outside list-disc">
+          <ul className="mt-2.5 list-outside list-disc space-y-1 pl-[18px] text-[15px]">
             {description.map((desc, i) => (
-              <li key={i} className="prose pr-4 text-sm dark:prose-invert sm:pr-8">
-                {desc}
-              </li>
+              <li key={i}>{desc}</li>
             ))}
           </ul>
         )}
-      </div>
-      {links && links.length > 0 && (
-        <div className="mt-2 flex flex-row flex-wrap items-start gap-2">
-          {links?.map((link, idx) => (
-            <Link href={link.href} key={idx}>
-              <Badge key={idx} title={link.name} className="flex gap-2">
-                <Icon name={link.icon} aria-hidden="true" className="size-3" />
+        {links && links.length > 0 && (
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                <Icon name={link.icon} aria-hidden="true" className="size-3.5" />
                 {link.name}
-              </Badge>
-            </Link>
-          ))}
-        </div>
-      )}
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
     </li>
   );
 }

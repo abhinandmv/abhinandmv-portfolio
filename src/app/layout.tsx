@@ -3,14 +3,14 @@ import Header from "@/components/Header";
 import Providers from "@/components/Providers";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Calistoga, Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const calistoga = Calistoga({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["400"],
+  variable: "--font-display",
+  weight: ["500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -27,19 +27,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "mx-auto flex min-h-screen max-w-3xl flex-col px-5 font-sans antialiased sm:px-8",
+          "flex min-h-screen flex-col font-sans antialiased",
           inter.variable,
-          calistoga.variable,
+          spaceGrotesk.variable,
         )}
       >
-        <div aria-hidden="true" className="liquid-bg">
-          <span />
-          <span />
-          <span />
-        </div>
         <Providers>
           <Header />
-          <main className="grow">{children}</main>
+          <main className="container-page grow">{children}</main>
           <Footer />
         </Providers>
       </body>

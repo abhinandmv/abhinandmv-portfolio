@@ -27,9 +27,9 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
 
   return (
-    <article className="mt-8 flex flex-col gap-8 pb-16">
+    <article className="mt-12 flex max-w-3xl flex-col gap-8 pb-16">
       {product.released && (
-        <LinkWithIcon href="/products" position="left" icon={<ArrowLeftIcon className="size-5" />} text="back to products" />
+        <LinkWithIcon href="/products" position="left" icon={<ArrowLeftIcon className="size-5" />} text="back to apps" />
       )}
 
       <header className="flex items-center gap-5">

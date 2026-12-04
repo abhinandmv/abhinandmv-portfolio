@@ -3,7 +3,6 @@
 import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { Button } from "./ui/Button";
 
 export default function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
@@ -14,24 +13,21 @@ export default function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <div className="size-9" />;
+    return <div className="size-10" />;
   }
 
+  const dark = resolvedTheme === "dark";
+
   return (
-    <Button
-      size="icon"
-      variant="ghost"
-      className="rounded-full"
-      onClick={() => {
-        setTheme(resolvedTheme === "dark" ? "light" : "dark");
-      }}
+    <button
+      type="button"
+      className="grid size-10 place-items-center rounded-xl border transition-colors hover:border-primary hover:text-primary"
+      onClick={() => setTheme(dark ? "light" : "dark")}
     >
-      {resolvedTheme === "dark" ? (
-        <SunIcon className="size-4 text-orange-300" />
-      ) : (
-        <MoonIcon className="size-4 text-indigo-500" />
-      )}
-      <span className="sr-only">Theme Toggle</span>
-    </Button>
+      {dark ? <SunIcon className="size-4" /> : <MoonIcon className="size-4" />}
+      <span className="sr-only">
+        {dark ? "Switch to light mode" : "Switch to dark mode"}
+      </span>
+    </button>
   );
 }

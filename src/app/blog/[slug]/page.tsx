@@ -28,7 +28,7 @@ export default async function Post({params,}: {params: Promise<{ slug: string }>
   const { title, image, publishedAt } = metadata;
 
   return (
-    <article className="mt-8 flex flex-col gap-8 pb-16">
+    <article className="mt-12 flex max-w-3xl flex-col gap-8 pb-16">
       <LinkWithIcon
         href="/blog"
         position="left"

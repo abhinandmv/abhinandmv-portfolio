@@ -1,10 +1,3 @@
-import { Badge } from "@/components/ui/Badge";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardTitle,
-} from "@/components/ui/Card";
 import { Publication } from "@/lib/schemas";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -14,52 +7,71 @@ interface Props {
   publication: Publication;
 }
 
+// Bold phrases in the description ("**0.176 BPP**") become result tiles: last word is the label.
+function metricsOf(description: string) {
+  return [...description.matchAll(/\*\*(.+?)\*\*/g)].map(([, text]) => {
+    const words = text.trim().split(" ");
+    return { label: words.pop()!, value: words.join(" ") || text };
+  });
+}
+
 export function PublicationCard({ publication }: Props) {
   const { title, venue, date, role, description, tags, links } = publication;
+  const metrics = metricsOf(description);
 
   return (
-    <Card className="flex flex-col">
-      <CardContent className="flex flex-col gap-2 pt-6">
-        <time className="text-xs text-muted-foreground">
-          {date} {" | "} {role}
-        </time>
-        <CardTitle className="text-lg leading-snug">{title}</CardTitle>
-        <p className="text-sm text-muted-foreground">{venue}</p>
-        <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
+    <article className="flex flex-wrap gap-9 rounded-[28px] bg-soft p-6 sm:p-10">
+      <div className="min-w-0 flex-[999_1_440px]">
+        <p className="text-sm font-semibold text-primary">
+          {role} · {date}
+        </p>
+        <h3 className="mt-2.5 text-balance font-display text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+          {title}
+        </h3>
+        <p className="mt-2 text-[15px] text-muted-foreground">{venue}</p>
+        <Markdown className="prose mt-3 max-w-[68ch] text-pretty text-[15px] text-foreground dark:prose-invert">
           {description}
         </Markdown>
-      </CardContent>
-      <CardFooter className="flex h-full flex-col items-start justify-between gap-4">
         {tags.length > 0 && (
-          <div className="flex flex-wrap gap-1">
+          <div className="mt-4 flex flex-wrap gap-1.5">
             {tags.toSorted().map((tag) => (
-              <Badge
+              <span
                 key={tag}
-                className="px-1 py-0 text-[10px]"
-                variant="secondary"
+                className="rounded-full bg-background px-2.5 py-0.5 text-xs text-muted-foreground"
               >
                 {tag}
-              </Badge>
+              </span>
             ))}
           </div>
         )}
         {links.length > 0 && (
-          <div className="flex flex-row flex-wrap items-start gap-1">
-            {links.map((link, idx) => (
-              <Link href={link.href} key={idx} target="_blank">
-                <Badge className="flex gap-2 px-2 py-1 text-[10px]">
-                  <Icon
-                    name={link.icon}
-                    aria-hidden="true"
-                    className="size-3"
-                  />
-                  {link.name}
-                </Badge>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-[18px] text-[15px] font-semibold text-primary-foreground transition hover:brightness-110"
+              >
+                <Icon name={link.icon} aria-hidden="true" className="size-4" />
+                {link.name}
               </Link>
             ))}
           </div>
         )}
-      </CardFooter>
-    </Card>
+      </div>
+      {metrics.length > 0 && (
+        <div className="grid flex-[1_1_220px] content-center gap-3">
+          {metrics.map((m) => (
+            <div key={m.label} className="rounded-2xl bg-background px-5 py-3.5">
+              <div className="whitespace-nowrap font-display text-3xl font-bold leading-tight text-primary">
+                {m.value}
+              </div>
+              <div className="text-[13px] text-muted-foreground">{m.label}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </article>
   );
 }

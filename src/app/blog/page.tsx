@@ -8,8 +8,8 @@ export default async function BlogPage() {
   const posts = await getPosts(blogDirectory);
 
   return (
-    <article className="mt-8 flex flex-col gap-8 pb-16">
-      <h1 className="title">my blog.</h1>
+    <article className="mt-16 flex flex-col gap-8 pb-16">
+      <h1 className="title sm:text-6xl">my blog.</h1>
 
       <PostsWithSearch posts={posts} />
     </article>

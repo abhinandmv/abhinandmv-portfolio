@@ -1,11 +1,3 @@
-import { Badge } from "@/components/ui/Badge";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
 import { Project } from "@/lib/schemas";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,53 +12,53 @@ export function ProjectCard({ project }: Props) {
   const { name, href, description, image, tags, links } = project;
 
   return (
-    <Card className="flex flex-col">
-      <CardHeader>
-        {image && (
-          <Link href={href || image}>
-            <Image
-              src={image}
-              alt={name}
-              width={500}
-              height={300}
-              className="h-40 w-full rounded-xl object-cover object-top"
-            />
-          </Link>
-        )}
-      </CardHeader>
-      <CardContent className="flex flex-col gap-2">
-        <CardTitle>{name}</CardTitle>
-        <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
+    <article className="card-lift group flex flex-col overflow-hidden rounded-3xl border bg-card">
+      {image && (
+        <Link href={href || image} className="aspect-[16/10] overflow-hidden bg-muted">
+          <Image
+            src={image}
+            alt={name}
+            width={800}
+            height={500}
+            className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+        </Link>
+      )}
+      <div className="flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
+        <h3 className="font-display text-xl font-bold leading-tight tracking-tight">
+          {name}
+        </h3>
+        <Markdown className="prose line-clamp-3 max-w-full text-pretty text-sm text-muted-foreground dark:prose-invert">
           {description}
         </Markdown>
-      </CardContent>
-      <CardFooter className="flex h-full flex-col items-start justify-between gap-4">
-        {tags && tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
+        {tags.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
             {tags.toSorted().map((tag) => (
-              <Badge
+              <span
                 key={tag}
-                className="px-1 py-0 text-[10px]"
-                variant="secondary"
+                className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
               >
                 {tag}
-              </Badge>
+              </span>
             ))}
           </div>
         )}
-        {links && links.length > 0 && (
-          <div className="flex flex-row flex-wrap items-start gap-1">
-            {links.toSorted().map((link, idx) => (
-              <Link href={link?.href} key={idx} target="_blank">
-                <Badge key={idx} className="flex gap-2 px-2 py-1 text-[10px]">
-                  <Icon name={link.icon} className="size-3" />
-                  {link.name}
-                </Badge>
+        {links.length > 0 && (
+          <div className="mt-auto flex flex-wrap gap-2 pt-1.5">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+              >
+                <Icon name={link.icon} aria-hidden="true" className="size-3.5" />
+                {link.name}
               </Link>
             ))}
           </div>
         )}
-      </CardFooter>
-    </Card>
+      </div>
+    </article>
   );
 }

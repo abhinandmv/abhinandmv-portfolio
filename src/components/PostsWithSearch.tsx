@@ -20,17 +20,18 @@ export default function PostsWithSearch({ posts }: Props) {
   const resetFilter = () => setQuery("");
 
   return (
-    <div className="flex flex-col gap-12">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-col gap-8">
+      <div className="flex max-w-lg items-center gap-3">
         <Input
           type="text"
           placeholder="Search something..."
+          aria-label="Search posts"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         <Button
-          size="sm"
-          variant="secondary"
+          variant="outline"
+          className="h-12 px-4"
           onClick={resetFilter}
           disabled={query.length === 0}
         >
@@ -39,7 +40,11 @@ export default function PostsWithSearch({ posts }: Props) {
         </Button>
       </div>
 
-      <Posts posts={filtered} />
+      {filtered.length > 0 ? (
+        <Posts posts={filtered} />
+      ) : (
+        <p className="text-muted-foreground">No posts match that search.</p>
+      )}
     </div>
   );
 }

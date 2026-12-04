@@ -27,7 +27,7 @@ export default async function ProductPrivacyPage({ params }: Props) {
   const { lastUpdated, sections } = product.privacy;
 
   return (
-    <article className="prose mt-8 pb-16 dark:prose-invert">
+    <article className="prose mt-12 pb-16 dark:prose-invert">
       <LinkWithIcon
         href={`/products/${product.slug}`}
         position="left"

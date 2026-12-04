@@ -45,6 +45,7 @@ const config: Config = {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+        soft: "hsl(var(--soft))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -58,7 +59,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: "var(--font-sans)",
-        serif: "var(--font-serif)",
+        display: "var(--font-display)",
       },
       keyframes: {
         "accordion-down": {

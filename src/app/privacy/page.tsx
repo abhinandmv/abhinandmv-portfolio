@@ -4,7 +4,7 @@ const lastUpdated = "January, 2026";
 
 export default function page() {
   return (
-  <article className="prose mt-8 pb-16 dark:prose-invert">
+  <article className="prose mt-12 pb-16 dark:prose-invert">
     <div className="space-y-4">
       <h1 className="title">privacy policy.</h1>
       <p>Last Updated: {lastUpdated}</p>

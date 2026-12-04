@@ -43,56 +43,62 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(processForm)}>
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+    <form onSubmit={handleSubmit(processForm)} className="flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* Name */}
-        <div className="h-16">
+        <label htmlFor="name" className="flex flex-col gap-1.5 text-[15px] font-medium">
+          Name
           <Input
             id="name"
             type="text"
             placeholder="Name"
             autoComplete="given-name"
+            className="font-normal"
             {...register("name")}
           />
           {errors.name?.message && (
-            <p className="text-red-500 text-sm">{errors.name.message}</p>
+            <span className="text-sm font-normal text-red-500">{errors.name.message}</span>
           )}
-        </div>
+        </label>
 
         {/* Email */}
-        <div className="h-16">
+        <label htmlFor="email" className="flex flex-col gap-1.5 text-[15px] font-medium">
+          Email
           <Input
             id="email"
             type="email"
             placeholder="Email"
             autoComplete="email"
+            className="font-normal"
             {...register("email")}
           />
           {errors.email?.message && (
-            <p className="text-red-500 text-sm">{errors.email.message}</p>
+            <span className="text-sm font-normal text-red-500">{errors.email.message}</span>
           )}
-        </div>
-
-        {/* Message */}
-        <div className="h-32 sm:col-span-2">
-          <Textarea
-            rows={4}
-            placeholder="Message"
-            autoComplete="off"
-            className="resize-none"
-            {...register("message")}
-          />
-          {errors.message?.message && (
-            <p className="text-red-500 text-sm">{errors.message.message}</p>
-          )}
-        </div>
+        </label>
       </div>
+
+      {/* Message */}
+      <label htmlFor="message" className="flex flex-col gap-1.5 text-[15px] font-medium">
+        Message
+        <Textarea
+          id="message"
+          rows={6}
+          placeholder="Message"
+          autoComplete="off"
+          className="resize-y font-normal"
+          {...register("message")}
+        />
+        {errors.message?.message && (
+          <span className="text-sm font-normal text-red-500">{errors.message.message}</span>
+        )}
+      </label>
 
       <div className="mt-2">
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full disabled:opacity-50"
+          className="h-12 w-full rounded-xl text-base font-semibold hover:brightness-110 disabled:opacity-50"
         >
           {isSubmitting ? (
             <div className="flex items-center">

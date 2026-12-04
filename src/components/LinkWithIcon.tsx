@@ -15,7 +15,7 @@ export default function LinkWithIcon({
   text,
 }: LinkWithIconProps) {
   return (
-    <Link href={href} className="link flex items-center gap-2 font-light">
+    <Link href={href} className="flex items-center gap-2 whitespace-nowrap font-medium text-muted-foreground transition-colors hover:text-primary">
       {position === "left" && icon}
       <span>{text}</span>
       {position === "right" && icon}

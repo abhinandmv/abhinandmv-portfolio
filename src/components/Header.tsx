@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-import { Button } from "./ui/Button";
 
 const navLinks = [
   {
@@ -30,7 +29,8 @@ const navLinks = [
     href: "/blog",
   },
   {
-    name: "products",
+    // label only: the URL stays /products because the store listings link to its privacy pages
+    name: "apps",
     href: "/products",
   },
   {
@@ -46,7 +46,6 @@ function isActive(pathname: string, href: string) {
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const current = navLinks.find((nav) => isActive(pathname, nav.href));
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -58,22 +57,29 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 py-3 md:py-6">
-      <nav className="glass flex items-center justify-between gap-2 rounded-full p-1.5 pl-2">
+    <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur-md">
+      <nav className="container-page flex h-16 items-center gap-4">
+        <Link
+          href="/"
+          className="shrink-0 font-display text-xl font-bold tracking-tight"
+        >
+          abhinand<span className="text-primary">.</span>
+        </Link>
+
         {/* Desktop: all links inline */}
-        <ul className="no-scrollbar hidden min-w-0 items-center gap-1 overflow-x-auto md:flex">
+        <ul className="ml-auto hidden items-center gap-0.5 md:flex">
           {navLinks.map((nav) => {
             const active = isActive(pathname, nav.href);
             return (
-              <li key={nav.href} className="shrink-0">
+              <li key={nav.href}>
                 <Link
                   href={nav.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "block rounded-full px-3 py-1.5 text-sm transition-all duration-300",
+                    "block whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors",
                     active
-                      ? "glass-strong font-medium text-foreground"
-                      : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground",
+                      ? "bg-muted font-medium text-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
                   {nav.name}
@@ -83,17 +89,11 @@ export default function Header() {
           })}
         </ul>
 
-        {/* Mobile: current page label */}
-        <span className="glass-strong rounded-full px-4 py-1.5 text-sm font-medium md:hidden">
-          {current?.name ?? "menu"}
-        </span>
-
-        <div className="flex shrink-0 items-center">
+        <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
           <ThemeToggle />
-          <Button
-            size="icon"
-            variant="ghost"
-            className="rounded-full md:hidden"
+          <button
+            type="button"
+            className="grid size-10 place-items-center rounded-xl border transition-colors hover:border-primary hover:text-primary md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             onClick={() => setMenuOpen((open) => !open)}
@@ -102,7 +102,7 @@ export default function Header() {
             <span className="sr-only">
               {menuOpen ? "Close menu" : "Open menu"}
             </span>
-          </Button>
+          </button>
         </div>
       </nav>
 
@@ -110,7 +110,7 @@ export default function Header() {
       {menuOpen && (
         <ul
           id="mobile-nav"
-          className="glass-strong mt-2 grid grid-cols-2 gap-1 rounded-3xl p-2 animate-in fade-in slide-in-from-top-2 md:hidden"
+          className="container-page grid grid-cols-2 gap-1 pb-4 animate-in fade-in slide-in-from-top-2 md:hidden"
         >
           {navLinks.map((nav) => {
             const active = isActive(pathname, nav.href);
@@ -121,10 +121,10 @@ export default function Header() {
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
                   className={cn(
-                    "block rounded-2xl px-4 py-3 text-sm transition-colors",
+                    "block rounded-xl px-4 py-3 text-sm transition-colors",
                     active
-                      ? "bg-foreground/10 font-medium text-foreground"
-                      : "text-muted-foreground active:bg-foreground/10",
+                      ? "bg-muted font-medium text-foreground"
+                      : "text-muted-foreground active:bg-muted",
                   )}
                 >
                   {nav.name}
