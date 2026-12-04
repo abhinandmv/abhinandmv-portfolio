@@ -23,8 +23,8 @@ const LIMIT = 2; // max show 2
 
 function SectionHeader({ title, href, more = "view more" }: { title: string; href?: string; more?: string }) {
   return (
-    <div className="mb-7 flex items-end justify-between gap-4">
-      <h2 className="title text-3xl sm:text-[42px]">{title}</h2>
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 sm:mb-7">
+      <h2 className="title text-[28px] sm:text-[42px]">{title}</h2>
       {href && (
         <LinkWithIcon href={href} position="right" icon={<ArrowRightIcon className="size-5" />} text={more} />
       )}
@@ -50,12 +50,12 @@ export default async function Home() {
   ];
 
   return (
-    <article className="flex flex-col gap-[88px] pb-8">
+    <article className="flex flex-col gap-16 pb-8 sm:gap-[88px]">
       <div>
-        <section className="flex flex-wrap items-center gap-12 pb-12 pt-10 sm:pt-[72px]">
-          <div className="min-w-0 flex-[999_1_480px]">
-            <h1 className="title text-[44px] sm:text-[78px] sm:leading-[1.02]">hi abhinand here 👋</h1>
-            <p className="mt-6 max-w-[60ch] text-lg sm:text-[19px]">
+        <section className="flex flex-wrap items-center gap-10 pb-10 pt-8 sm:gap-12 sm:pb-12 sm:pt-[72px]">
+          <div className="min-w-0 flex-[999_1_380px]">
+            <h1 className="title text-[34px] sm:text-6xl lg:text-[78px] lg:leading-[1.02]">hi abhinand here 👋</h1>
+            <p className="mt-4 max-w-[60ch] text-base sm:mt-6 sm:text-[19px]">
               {/* Update my age */}
               {new Date().getFullYear() - ABHI_BIRTH_YEAR}
               -year-old Full Stack Developer from India, currently pursuing a
@@ -68,14 +68,14 @@ export default async function Home() {
                 SRM Institute of Science and Technology
               </Link>
             </p>
-            <p className="mt-3 max-w-[60ch] text-[17px] text-muted-foreground">
+            <p className="mt-3 max-w-[60ch] text-[15px] text-muted-foreground sm:text-[17px]">
               Full-stack web developer who enjoys building self-hosted projects and exploring clean, scalable code.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-3">
               <Link
                 href="/Abhinand_Resume.pdf"
                 target="_blank"
-                className="inline-flex h-12 items-center gap-2.5 rounded-xl bg-primary px-[22px] font-semibold text-primary-foreground transition hover:brightness-110"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 font-semibold sm:h-12 sm:gap-2.5 sm:px-[22px] text-primary-foreground transition hover:brightness-110"
               >
                 Resume
                 <FileDown className="size-5" />
@@ -83,7 +83,7 @@ export default async function Home() {
               <Socials />
             </div>
           </div>
-          <div className="relative max-w-[340px] flex-[1_1_260px]">
+          <div className="relative mx-auto w-full max-w-[260px] sm:max-w-[300px] md:mx-0 md:flex-[1_1_260px] lg:max-w-[340px]">
             <PhotoStack photos={photosData.photos} />
             <StatusBadge />
           </div>
@@ -94,8 +94,8 @@ export default async function Home() {
           className="grid grid-cols-2 border-y md:grid-cols-4"
         >
           {stats.map((s) => (
-            <div key={s.label} className="py-6 pr-4">
-              <b className="block font-display text-[44px] font-bold leading-none tracking-[-0.03em]">
+            <div key={s.label} className="py-4 pr-4 sm:py-6">
+              <b className="block font-display text-4xl font-bold sm:text-[44px] leading-none tracking-[-0.03em]">
                 {s.value}
               </b>
               <span className="text-sm text-muted-foreground">{s.label}</span>

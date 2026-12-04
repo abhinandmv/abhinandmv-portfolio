@@ -61,10 +61,10 @@ export function PublicationCard({ publication }: Props) {
         )}
       </div>
       {metrics.length > 0 && (
-        <div className="grid flex-[1_1_220px] content-center gap-3">
+        <div className="grid flex-[1_1_100%] content-center gap-3 md:grid-cols-3 lg:flex-[1_1_220px] lg:grid-cols-1">
           {metrics.map((m) => (
             <div key={m.label} className="rounded-2xl bg-background px-5 py-3.5">
-              <div className="whitespace-nowrap font-display text-3xl font-bold leading-tight text-primary">
+              <div className="whitespace-nowrap font-display text-2xl font-bold leading-tight text-primary lg:text-3xl">
                 {m.value}
               </div>
               <div className="text-[13px] text-muted-foreground">{m.label}</div>
