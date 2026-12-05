@@ -88,6 +88,21 @@
     @apply transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-[3px] hover:border-primary hover:ring-2 hover:ring-primary/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0;
   }
 
+  /* Terminal cursor on the 404 page */
+  .cursor-blink {
+    animation: cursor-blink 1s steps(1) infinite;
+  }
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-blink {
+      animation: none;
+    }
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }

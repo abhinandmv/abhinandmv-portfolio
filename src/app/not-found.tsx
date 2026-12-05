@@ -1,34 +1,18 @@
-import { ArrowLeftIcon } from "@radix-ui/react-icons";
-import LinkWithIcon from "../components/LinkWithIcon";
+import Terminal404 from "@/components/Terminal404";
 
 export default function NotFound() {
   return (
-    <article className="mt-8 flex flex-col gap-8 pb-16">
-      <div className="min-h-full px-4 sm:px-6 sm:py-24 md:grid md:place-items-center lg:px-8">
-        <div className="mx-auto max-w-max">
-          <section className="sm:flex">
-            <p className="title text-muted-foreground">404</p>
-            <div className="sm:ml-6">
-              <div className="sm:border-l sm:border-gray-200 sm:pl-6">
-                <h1 className="title sm:text-5xl">
-                  cannot find...
-                </h1>
-                <p className="mt-1 text-base text-muted-foreground">
-                  Maybe forgot the domain name renewal or deleted the page <i>lol</i>. Try again{" "}.
-                </p>
-              </div>
-              <div className="mt-10 flex space-x-3 sm:border-l sm:border-transparent sm:pl-6">
-                <LinkWithIcon
-                  href="/"
-                  text="back to home"
-                  icon={<ArrowLeftIcon className="size-5" />}
-                  position="left"
-                />
-              </div>
-            </div>
-          </section>
-        </div>
+    <article className="grid min-h-[60vh] grid-cols-1 items-center gap-10 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div className="flex flex-col gap-4">
+        <p className="font-display text-[88px] font-bold leading-none tracking-[-0.04em] text-primary sm:text-[128px]">
+          404
+        </p>
+        <h1 className="title sm:text-6xl">cannot find...</h1>
+        <p className="max-w-[44ch] text-[17px] text-muted-foreground">
+          Maybe forgot the domain name renewal or deleted the page <i>lol</i>. The terminal knows the way back.
+        </p>
       </div>
+      <Terminal404 />
     </article>
   );
 }
