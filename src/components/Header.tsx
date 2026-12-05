@@ -17,6 +17,10 @@ const navLinks = [
     href: "/projects",
   },
   {
+    name: "education",
+    href: "/education",
+  },
+  {
     name: "certifications",
     href: "/certifications",
   },
@@ -67,7 +71,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop: all links inline */}
-        <ul className="ml-auto hidden items-center gap-0.5 md:flex">
+        <ul className="ml-auto hidden items-center gap-0.5 lg:flex">
           {navLinks.map((nav) => {
             const active = isActive(pathname, nav.href);
             return (
@@ -89,11 +93,11 @@ export default function Header() {
           })}
         </ul>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
           <ThemeToggle />
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-xl border transition-colors hover:border-primary hover:text-primary md:hidden"
+            className="grid size-10 place-items-center rounded-xl border transition-colors hover:border-primary hover:text-primary lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             onClick={() => setMenuOpen((open) => !open)}
@@ -110,7 +114,7 @@ export default function Header() {
       {menuOpen && (
         <ul
           id="mobile-nav"
-          className="container-page grid grid-cols-2 gap-1 pb-4 animate-in fade-in slide-in-from-top-2 md:hidden"
+          className="container-page grid grid-cols-2 gap-1 pb-4 animate-in fade-in slide-in-from-top-2 lg:hidden"
         >
           {navLinks.map((nav) => {
             const active = isActive(pathname, nav.href);

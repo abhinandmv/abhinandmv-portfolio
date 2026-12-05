@@ -8,11 +8,20 @@ interface Props {
 }
 
 export default function TimelineItem({ experience }: Props) {
+  return (
+    <li className="border-t py-5">
+      <ExperienceBody experience={experience} />
+    </li>
+  );
+}
+
+// Logo, dates, title, bullets and links of one entry; shared by the home list and the education path.
+export function ExperienceBody({ experience }: Props) {
   const { name, href, title, logo, start, end, description, links } =
     experience;
 
   return (
-    <li className="grid grid-cols-[48px_minmax(0,1fr)] gap-4 border-t py-5">
+    <div className="grid grid-cols-[48px_minmax(0,1fr)] gap-4">
       <Link href={href} target="_blank" className="h-fit">
         <Avatar className="size-12 rounded-xl border bg-white">
           <AvatarImage src={logo} alt={name} className="object-contain" />
@@ -50,6 +59,6 @@ export default function TimelineItem({ experience }: Props) {
           </div>
         )}
       </div>
-    </li>
+    </div>
   );
 }
